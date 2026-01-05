@@ -52,6 +52,31 @@
   </style>
 </head>
 
+<!-- Firebase SDK（ここが正しい位置） -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDyXesDOgGoa1ZO1uO3hegmooRFcDcXYkU",
+    authDomain: "game-count-c0cdc.firebaseapp.com",
+    databaseURL: "https://game-count-c0cdc-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "game-count-c0cdc",
+    storageBucket: "game-count-c0cdc.firebasestorage.app",
+    messagingSenderId: "1004124857786",
+    appId: "1:1004124857786:web:654e3287d33fcec8fd6983"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window.db = db;
+  window.firebaseRef = ref;
+  window.firebaseGet = get;
+  window.firebaseSet = set;
+  window.firebaseOnValue = onValue;
+</script>
+
 <body>
 
 <!-- MENU -->
